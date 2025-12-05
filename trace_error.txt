@@ -1,0 +1,147 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.1, pytest-9.0.1, pluggy-1.6.0 -- D:\e2e-qa 1\context-engineering-intro\venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.1', 'Platform': 'Windows-10-10.0.26100-SP0', 'Packages': {'pytest': '9.0.1', 'pluggy': '1.6.0'}, 'Plugins': {'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'playwright': '0.7.2'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-17', 'Base URL': ''}
+rootdir: D:\e2e-qa 1\context-engineering-intro
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+plugins: asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+tests/e2e/test_login_flow_mocked.py::test_successful_login ERROR         [ 25%]
+tests/e2e/test_login_flow_mocked.py::test_login_failure_wrong_password ERROR [ 50%]
+tests/e2e/test_login_flow_mocked.py::test_form_validation_invalid_email ERROR [ 75%]
+tests/e2e/test_login_flow_mocked.py::test_forgot_password_link ERROR     [100%]
+
+=================================== ERRORS ====================================
+___________________ ERROR at setup of test_successful_login ___________________
+
+self = <Coroutine test_successful_login>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fixturedef = <FixtureDef argname='playwright' scope='session' baseid='tests/e2e'>
+request = <SubRequest 'playwright' for <Coroutine test_successful_login>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+E               pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+E               See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:728: PytestRemovedIn9Warning
+_____________ ERROR at setup of test_login_failure_wrong_password _____________
+
+self = <Coroutine test_login_failure_wrong_password>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fixturedef = <FixtureDef argname='playwright' scope='session' baseid='tests/e2e'>
+request = <SubRequest 'playwright' for <Coroutine test_login_failure_wrong_password>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+E               pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+E               See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:728: PytestRemovedIn9Warning
+____________ ERROR at setup of test_form_validation_invalid_email _____________
+
+self = <Coroutine test_form_validation_invalid_email>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fixturedef = <FixtureDef argname='playwright' scope='session' baseid='tests/e2e'>
+request = <SubRequest 'playwright' for <Coroutine test_form_validation_invalid_email>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+E               pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+E               See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:728: PytestRemovedIn9Warning
+_________________ ERROR at setup of test_forgot_password_link _________________
+
+self = <Coroutine test_forgot_password_link>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fixturedef = <FixtureDef argname='playwright' scope='session' baseid='tests/e2e'>
+request = <SubRequest 'playwright' for <Coroutine test_forgot_password_link>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+E               pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+E               See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+
+venv\Lib\site-packages\pytest_asyncio\plugin.py:728: PytestRemovedIn9Warning
+- Generated html report: file:///D:/e2e-qa%201/context-engineering-intro/reports/html/report.html -
+=========================== short test summary info ===========================
+ERROR tests/e2e/test_login_flow_mocked.py::test_successful_login - pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+ERROR tests/e2e/test_login_flow_mocked.py::test_login_failure_wrong_password - pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+ERROR tests/e2e/test_login_flow_mocked.py::test_form_validation_invalid_email - pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+ERROR tests/e2e/test_login_flow_mocked.py::test_forgot_password_link - pytest.PytestRemovedIn9Warning: '' requested an async fixture 'playwright', with no plugin or hook that handled it. This is usually an error, as pytest does not natively support it. This will turn into an error in pytest 9.
+See: https://docs.pytest.org/en/stable/deprecations.html#sync-test-depending-on-async-fixture
+============================== 4 errors in 0.28s ==============================

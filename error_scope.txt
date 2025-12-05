@@ -1,0 +1,140 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.1, pytest-9.0.1, pluggy-1.6.0 -- D:\e2e-qa 1\context-engineering-intro\venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.1', 'Platform': 'Windows-10-10.0.26100-SP0', 'Packages': {'pytest': '9.0.1', 'pluggy': '1.6.0'}, 'Plugins': {'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'playwright': '0.7.2'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-17', 'Base URL': ''}
+rootdir: D:\e2e-qa 1\context-engineering-intro
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.2
+collecting ... collected 18 items
+
+tests/e2e/test_login_flow.py::test_successful_login ERROR                [  5%]
+tests/e2e/test_login_flow.py::test_login_failure_wrong_password ERROR    [ 11%]
+tests/e2e/test_login_flow.py::test_login_failure_nonexistent_user ERROR  [ 16%]
+tests/e2e/test_login_flow.py::test_form_validation_empty_email ERROR     [ 22%]
+tests/e2e/test_login_flow.py::test_form_validation_empty_password ERROR  [ 27%]
+tests/e2e/test_login_flow.py::test_form_validation_invalid_email_format ERROR [ 33%]
+tests/e2e/test_login_flow.py::test_password_visibility_toggle ERROR      [ 38%]
+tests/e2e/test_login_flow.py::test_remember_me_functionality ERROR       [ 44%]
+tests/e2e/test_login_flow.py::test_forgot_password_link_navigation ERROR [ 50%]
+tests/e2e/test_login_flow.py::test_redirect_after_successful_login ERROR [ 55%]
+tests/e2e/test_login_flow.py::test_session_persistence_cookies ERROR     [ 61%]
+tests/e2e/test_login_flow.py::test_session_persistence_localstorage ERROR [ 66%]
+tests/e2e/test_login_flow.py::test_logout_functionality ERROR            [ 72%]
+tests/e2e/test_login_flow.py::test_protected_route_access ERROR          [ 77%]
+tests/e2e/test_login_flow.py::test_error_message_display ERROR           [ 83%]
+tests/e2e/test_login_flow.py::test_loading_states ERROR                  [ 88%]
+tests/e2e/test_login_flow.py::test_concurrent_login_attempts ERROR       [ 94%]
+tests/e2e/test_login_flow.py::test_session_timeout_scenarios ERROR       [100%]
+
+=================================== ERRORS ====================================
+___________________ ERROR at setup of test_successful_login ___________________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+_____________ ERROR at setup of test_login_failure_wrong_password _____________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+____________ ERROR at setup of test_login_failure_nonexistent_user ____________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+_____________ ERROR at setup of test_form_validation_empty_email ______________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+____________ ERROR at setup of test_form_validation_empty_password ____________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+_________ ERROR at setup of test_form_validation_invalid_email_format _________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+______________ ERROR at setup of test_password_visibility_toggle ______________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+______________ ERROR at setup of test_remember_me_functionality _______________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+___________ ERROR at setup of test_forgot_password_link_navigation ____________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+___________ ERROR at setup of test_redirect_after_successful_login ____________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+_____________ ERROR at setup of test_session_persistence_cookies ______________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+___________ ERROR at setup of test_session_persistence_localstorage ___________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+_________________ ERROR at setup of test_logout_functionality _________________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+________________ ERROR at setup of test_protected_route_access ________________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+________________ ERROR at setup of test_error_message_display _________________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+____________________ ERROR at setup of test_loading_states ____________________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+______________ ERROR at setup of test_concurrent_login_attempts _______________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+______________ ERROR at setup of test_session_timeout_scenarios _______________
+ScopeMismatch: You tried to access the function scoped fixture base_url with a session scoped request object. Requesting fixture stack:
+venv\Lib\site-packages\pytest_base_url\plugin.py:18:  def _verify_url(request, base_url)
+Requested fixture:
+tests\e2e\conftest.py:213:  def base_url() -> str
+- Generated html report: file:///D:/e2e-qa%201/context-engineering-intro/reports/html/report.html -
+=========================== short test summary info ===========================
+ERROR tests/e2e/test_login_flow.py::test_successful_login - Failed: ScopeMism...
+ERROR tests/e2e/test_login_flow.py::test_login_failure_wrong_password - Faile...
+ERROR tests/e2e/test_login_flow.py::test_login_failure_nonexistent_user - Fai...
+ERROR tests/e2e/test_login_flow.py::test_form_validation_empty_email - Failed...
+ERROR tests/e2e/test_login_flow.py::test_form_validation_empty_password - Fai...
+ERROR tests/e2e/test_login_flow.py::test_form_validation_invalid_email_format
+ERROR tests/e2e/test_login_flow.py::test_password_visibility_toggle - Failed:...
+ERROR tests/e2e/test_login_flow.py::test_remember_me_functionality - Failed: ...
+ERROR tests/e2e/test_login_flow.py::test_forgot_password_link_navigation - Fa...
+ERROR tests/e2e/test_login_flow.py::test_redirect_after_successful_login - Fa...
+ERROR tests/e2e/test_login_flow.py::test_session_persistence_cookies - Failed...
+ERROR tests/e2e/test_login_flow.py::test_session_persistence_localstorage - F...
+ERROR tests/e2e/test_login_flow.py::test_logout_functionality - Failed: Scope...
+ERROR tests/e2e/test_login_flow.py::test_protected_route_access - Failed: Sco...
+ERROR tests/e2e/test_login_flow.py::test_error_message_display - Failed: Scop...
+ERROR tests/e2e/test_login_flow.py::test_loading_states - Failed: ScopeMismat...
+ERROR tests/e2e/test_login_flow.py::test_concurrent_login_attempts - Failed: ...
+ERROR tests/e2e/test_login_flow.py::test_session_timeout_scenarios - Failed: ...
+============================= 18 errors in 0.13s ==============================
